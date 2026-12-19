@@ -1,83 +1,38 @@
 # ⚡ LifeOS — Command Center Start Page
 
-A PC-first, gaming-launcher-style browser start page for geeks, PC/console gamers and Western movie & series fans in Sri Lanka 🇱🇰.
+# LifeOS
 
-**Stack:** Vite · React 18 · TypeScript · Tailwind · TanStack Query · Zustand (localStorage) · react-grid-layout · Vercel serverless functions · PWA
+Every morning it's the same routine: open ten tabs just to check game news, see what movies are coming out, look at the weather and find the usual sites. I built LifeOS to fix that. It's a browser start page that brings everything together and feels more like a gaming launcher than a boring productivity app.
 
----
+It's made for gamers and movie fans, especially in Sri Lanka, who are into PC and console gaming and Western movies and series. Open a new tab and everything you care about is right there.
 
-## 🚀 Quick start
+## What it does
 
-```bash
-npm install
-cp .env.example .env.local   # paste your keys (no quotes, no spaces)
-npm run dev          # runs the UI AND the /api functions locally → http://localhost:5173
-# (restart the dev server after editing .env.local; the terminal prints which keys loaded)
-```
+**Gaming.** Get the latest news from IGN, PC Gamer, Eurogamer, Rock Paper Shotgun and GameSpot, with filters for PC, PlayStation, Xbox, Nintendo and indie. See upcoming game releases with countdowns, free games from Epic and GamerPower, the best Steam deals (with rough prices in LKR), what's trending on Steam, and whether Steam, Epic, PSN, Xbox Live or Discord are having problems. There's also a backlog and wishlist to keep track of what you're playing, what you've finished and what you've given up on.
 
-The app is built to run without keys. Any widget whose key is missing or whose `/api` isn't running shows a yellow **"Mock data"** badge instead of breaking.
+**Movies and series.** Everything comes from TMDB, filtered to English-language content only. Browse what's popular, what's in cinemas, upcoming movies with trailers, and new or returning series. A dedicated section shows what's available on streaming services in Sri Lanka, plus quick links to book at Scope Cinemas, PVR and Savoy. There's also a watchlist and a "releasing this week" strip so nothing slips past.
 
-## 🔑 Free API keys
+**Geek calendar.** Game releases, movie releases and series premieres all go into one timeline, and any of them can be added to your calendar with one click.
 
-| Key | Where | Notes |
-|---|---|---|
-| `TMDB_API_KEY` | themoviedb.org → Sign up → Settings → **API** → Request "Developer" key | Either the v3 *API Key* or the v4 *Read Access Token* works. |
-| `RAWG_API_KEY` | rawg.io/apidocs → **Get API Key** | Free for non-commercial use; credit RAWG (already in the footer). |
-| `NEWSDATA_API_KEY` *(optional)* | newsdata.io → Register → Dashboard | Without it, Tech News falls back to The Verge / Ars Technica / Wired RSS. |
+**Shortcuts and search.** A dock for your favourite sites that you can drag around, put into groups and open with Alt+1 to 9. It can even open the Steam, Discord or Spotify apps directly. The search bar has shortcuts too: type `yt`, `r`, `gh`, `steam`, `imdb` or `wiki` in front of a search to send it straight to that site. Ctrl+K opens a command palette for basically everything.
 
-**No key needed:** Open-Meteo (weather), open.er-api.com (rates), GamerPower, CheapShark, Epic free games, Steam store/charts, and the RSS feeds. The ones without CORS go through the `/api/proxy` allowlist.
+**Daily tools.** Weather (Colombo by default, or any city), currency rates to LKR, a world clock, tech news, notes, bookmarks, a to-do list, a Pomodoro timer, a gaming session timer that reminds you to take breaks, saved snippets for things like server IPs and gamertags, custom countdowns, and a habit tracker.
 
-Keys live **only** on the server (`/api/*`). Never prefix them with `VITE_`.
+## Make it your own
 
-## ☁️ Deploy to Vercel
+The whole dashboard is a drag-and-drop grid, so you can move, resize and hide anything. It comes with four layouts (Gaming Mode, Movie Night, Work/Study and Minimal), and you can switch between them with a single key. There are dark and light themes, a few neon accent colours, custom backgrounds, and a Focus Mode that hides everything except the search bar and shortcuts.
 
-1. Push to GitHub, then go to **vercel.com → Add New → Project** and import the repo (framework: Vite is auto-detected).
-2. **Settings → Environment Variables**: add `TMDB_API_KEY`, `RAWG_API_KEY`, `NEWSDATA_API_KEY` (Production + Preview).
-3. Deploy. `vercel.json` already rewrites SPA routes and sets edge caching on `/api`.
+LifeOS is fully usable from the keyboard, and every shortcut can be changed in the settings.
 
-CLI alternative: `vercel` → `vercel env add TMDB_API_KEY` → `vercel --prod`.
+Your data stays in your browser. Nothing is stored on a server, and you can export or import everything as a JSON file whenever you want.
 
-## 🏠 Use as your new-tab / start page
+## How it's built
 
-- **Simplest:** install the PWA (address-bar ⊕ icon) and set your browser's *home/startup page* to the deployed URL.
-- **True new-tab override (Chrome/Edge):** `cp .env.extension.example .env.extension`, set `VITE_API_BASE` to your Vercel URL, run `npm run build:ext`, then **chrome://extensions → Developer mode → Load unpacked → `dist-extension/`**.
+- React, TypeScript and Vite
+- Tailwind CSS for the styling
+- TanStack Query for fetching and caching data
+- Zustand for saving settings and data locally
+- Vercel serverless functions, so API keys never end up in the browser
+- Installable as an app (PWA), and it can also be used as a new-tab page
 
-## ⌨️ Keyboard shortcuts (all rebindable in Settings → Keyboard)
-
-| Keys | Action |
-|---|---|
-| `/` | Focus search · `Ctrl+K` command palette |
-| `Alt+1…9` | Open pinned shortcut 1–9 (or give any shortcut a custom combo) |
-| `G G` / `G M` / `G C` / `G U` / `G P` | Jump to Gaming / Movies / Calendar / Utilities / Productivity |
-| `T` | Toggle theme · `F` Focus Mode · `E` edit layout · `L` lock layout |
-| `N` / `Shift+N` | New note / new to-do · `Ctrl+Shift+N` quick capture* |
-| `Ctrl+Shift+1–4` | Gaming / Movie Night / Work / Minimal presets |
-| `P` | Start/pause timer · `S` add shortcut · `,` settings · `?` help · `Esc` close/exit |
-
-\*Chrome and Edge reserve `Ctrl+Shift+N` for incognito on normal pages. It does work inside the extension/PWA window; otherwise use the floating **+** button or rebind it.
-
-Single-key shortcuts are ignored while you type. The central registry is in `src/lib/hotkeys.ts`. Any widget can call `useHotAction({...})` to add its own shortcut, and it then shows up automatically in the help modal, the palette and Settings, with conflict detection.
-
-## 🔎 Search prefixes
-`g` Google · `yt` YouTube · `r` Reddit · `gh` GitHub · `steam` · `imdb` · `tmdb` (in-app results) · `wiki` · `hltb` · `amz`. A plain query first matches your shortcuts by name, then searches your default engine. Type `>` in an empty search bar to open command mode.
-
-## 🗂 Project structure
-```
-api/                 Vercel functions: tmdb, rawg, rss, news, proxy (allowlist), status
-src/lib/             api.ts (typed clients + mock fallback), mock.ts, hotkeys.ts, search.ts, ics.ts, open.ts
-src/store/           Zustand + persist: settings, shortcuts, data, layout, keybindings, ui
-src/components/      Grid, ShortcutsDock, SearchBar, CommandPalette, Settings, Help, QuickCapture, TrailerModal, ui
-src/widgets/         registry.ts (+ presets) and code-split groups: Gaming / Movie / Calendar / Utility / Productivity
-```
-**Caching (staleTime):** news 15 min · rates 1 h · deals/Steam 1 h · releases & TMDB 6 h · status 2 min.
-**Western filter:** TMDB discover calls use `with_original_language=en`. Every list is also filtered client-side to `en` and excludes `hi, ta, te, si, ml` (plus `kn, bn, mr, pa`).
-
-## 📜 Attribution
-This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability is provided by JustWatch. Game data comes from RAWG. Sri Lankan cinema sections are deep links only, because Scope, PVR and Savoy have no public API.
-
-## 🧭 Nice-to-have next steps
-- **Chrome/Edge Web Store build:** polish `scripts/build-extension.mjs` (PNG icons, `chrome.storage` sync).
-- **Discord webhook alerts:** add a Vercel Cron (`vercel.json → crons`) that checks watchlist/backlog release dates daily and POSTs to a user-provided webhook URL.
-- **Twitch "who's live":** Twitch Helix `/streams?user_login=` via a new `api/twitch.ts` (client-credentials token stored server-side).
-- **Steam profile:** `ISteamUser/GetPlayerSummaries` + `IPlayerService/GetOwnedGames` via `api/steam.ts` (with a `STEAM_API_KEY`), to auto-fill the backlog with playtime.
-- Cloud sync of the export JSON (GitHub Gist or Vercel KV) for multi-device use.
+Building this on my own was a fun challenge because it mixes everything I'm into. Along the way I learned a lot about working with different APIs, caching, keyboard handling and making a UI that people actually enjoy using every day.
